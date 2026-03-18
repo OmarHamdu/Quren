@@ -1,15 +1,16 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Quran App API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: quran
+    description: Quran operations
 paths:
   /healthz:
     get:
@@ -24,6 +25,118 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /quran/surahs:
+    get:
+      operationId: getSurahs
+      tags: [quran]
+      summary: Get all surahs
+      description: Returns list of all 114 surahs with metadata
+      responses:
+        "200":
+          description: List of surahs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Surah"
+  /quran/surahs/{surahNumber}:
+    get:
+      operationId: getSurah
+      tags: [quran]
+      summary: Get a specific surah
+      description: Returns a surah with all its verses for a given recitation
+      parameters:
+        - name: surahNumber
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: recitation
+          in: query
+          required: false
+          schema:
+            type: string
+            default: hafs
+      responses:
+        "200":
+          description: Surah with verses
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SurahDetail"
+  /quran/verse/{surahNumber}/{verseNumber}/tafsir:
+    get:
+      operationId: getVerseTafsir
+      tags: [quran]
+      summary: Get tafsir for a verse
+      description: Returns tafsir (interpretation) for a specific verse
+      parameters:
+        - name: surahNumber
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: verseNumber
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: tafsirId
+          in: query
+          required: false
+          schema:
+            type: string
+            default: ibn-kathir
+      responses:
+        "200":
+          description: Tafsir text
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TafsirResponse"
+  /quran/recitations:
+    get:
+      operationId: getRecitations
+      tags: [quran]
+      summary: Get available recitations
+      description: Returns list of all available recitations (riwayat)
+      responses:
+        "200":
+          description: List of recitations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Recitation"
+  /quran/search:
+    get:
+      operationId: searchQuran
+      tags: [quran]
+      summary: Search in Quran
+      description: Search for text in Quran verses
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: recitation
+          in: query
+          required: false
+          schema:
+            type: string
+            default: hafs
+      responses:
+        "200":
+          description: Search results
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SearchResult"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +146,132 @@ components:
           type: string
       required:
         - status
-
+    Surah:
+      type: object
+      properties:
+        number:
+          type: integer
+        name:
+          type: string
+        englishName:
+          type: string
+        arabicName:
+          type: string
+        revelationType:
+          type: string
+          enum: [Meccan, Medinan]
+        versesCount:
+          type: integer
+        page:
+          type: integer
+      required:
+        - number
+        - name
+        - englishName
+        - arabicName
+        - revelationType
+        - versesCount
+        - page
+    Verse:
+      type: object
+      properties:
+        number:
+          type: integer
+        numberInSurah:
+          type: integer
+        text:
+          type: string
+        surahNumber:
+          type: integer
+      required:
+        - number
+        - numberInSurah
+        - text
+        - surahNumber
+    SurahDetail:
+      type: object
+      properties:
+        number:
+          type: integer
+        name:
+          type: string
+        englishName:
+          type: string
+        arabicName:
+          type: string
+        revelationType:
+          type: string
+        versesCount:
+          type: integer
+        verses:
+          type: array
+          items:
+            $ref: "#/components/schemas/Verse"
+        recitation:
+          type: string
+      required:
+        - number
+        - name
+        - englishName
+        - arabicName
+        - revelationType
+        - versesCount
+        - verses
+        - recitation
+    TafsirResponse:
+      type: object
+      properties:
+        surahNumber:
+          type: integer
+        verseNumber:
+          type: integer
+        tafsirId:
+          type: string
+        tafsirName:
+          type: string
+        text:
+          type: string
+        verseText:
+          type: string
+      required:
+        - surahNumber
+        - verseNumber
+        - tafsirId
+        - tafsirName
+        - text
+        - verseText
+    Recitation:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        arabicName:
+          type: string
+        narrator:
+          type: string
+        transmitter:
+          type: string
+      required:
+        - id
+        - name
+        - arabicName
+        - narrator
+        - transmitter
+    SearchResult:
+      type: object
+      properties:
+        surahNumber:
+          type: integer
+        surahName:
+          type: string
+        verseNumber:
+          type: integer
+        text:
+          type: string
+      required:
+        - surahNumber
+        - surahName
+        - verseNumber
+        - text

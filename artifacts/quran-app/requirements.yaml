@@ -1,0 +1,18 @@
+packages:
+  "framer-motion": "For fluid, premium page transitions and staggered list animations"
+  "zustand": "For elegant global state management (recitation, font size, theme)"
+  "clsx": "For conditional class names"
+  "tailwind-merge": "For merging tailwind classes safely"
+
+images:
+  - path: "artifacts/quran-app/public/images/hero-bg.png"
+    description: "Elegant, luxurious Islamic geometric pattern background in deep forest green and glowing gold. Abstract, seamless, mystical atmosphere with soft light rays. Premium spiritual aesthetic."
+    aspect_ratio: "16:9"
+  - path: "artifacts/quran-app/public/images/ornament.png"
+    description: "A single, highly detailed, beautiful Islamic gold geometric star or rosette ornament on a transparent background. Luxurious and intricate."
+    aspect_ratio: "1:1"
+
+notes:
+  - API hooks are imported from @workspace/api-client-react
+  - The app uses an RTL layout (dir="rtl") globally for Arabic
+  - React Query and Wouter are provided by the base stack

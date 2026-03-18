@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme inline {
+  --font-cairo: 'Cairo', sans-serif;
+  --font-amiri: 'Amiri', serif;
+
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-border: hsl(var(--border));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-gold: hsl(var(--gold));
+  --color-gold-muted: hsl(var(--gold-muted));
+}
+
+:root {
+  /* Cream/Off-white background */
+  --background: 40 33% 98%;
+  /* Deep Forest Green foreground */
+  --foreground: 162 47% 11%;
+  
+  /* Deep Forest Green primary */
+  --primary: 162 47% 15%;
+  --primary-foreground: 40 33% 98%;
+  
+  /* Cards are slightly lighter cream */
+  --card: 40 30% 95%;
+  --card-foreground: 162 47% 11%;
+  
+  /* Borders */
+  --border: 40 20% 85%;
+  
+  /* Muted elements */
+  --muted: 40 20% 90%;
+  --muted-foreground: 162 30% 40%;
+  
+  /* The signature Gold */
+  --gold: 46 65% 52%;
+  --gold-muted: 46 65% 52% / 0.15;
+}
+
+.dark {
+  /* Deep Forest Green background */
+  --background: 162 50% 6%;
+  /* Cream text */
+  --foreground: 40 33% 95%;
+  
+  /* Gold primary */
+  --primary: 46 65% 52%;
+  --primary-foreground: 162 50% 6%;
+  
+  /* Cards are slightly lighter green */
+  --card: 162 45% 9%;
+  --card-foreground: 40 33% 95%;
+  
+  /* Borders */
+  --border: 162 30% 15%;
+  
+  /* Muted elements */
+  --muted: 162 30% 12%;
+  --muted-foreground: 40 20% 70%;
+  
+  /* The signature Gold */
+  --gold: 46 65% 55%;
+  --gold-muted: 46 65% 55% / 0.15;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground font-cairo antialiased;
+    direction: rtl;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold tracking-tight;
+  }
+
+  /* Custom scrollbar for a premium feel */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-background;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full hover:bg-gold/50 transition-colors;
+  }
+}
+
+@layer utilities {
+  .text-gradient-gold {
+    @apply bg-gradient-to-l from-gold to-yellow-600 bg-clip-text text-transparent;
+  }
+  .dark .text-gradient-gold {
+    @apply bg-gradient-to-l from-gold to-yellow-400 bg-clip-text text-transparent;
+  }
+  
+  .glass-panel {
+    @apply bg-background/80 backdrop-blur-xl border border-border/50 shadow-lg shadow-black/5;
+  }
+}
